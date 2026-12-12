@@ -48,10 +48,9 @@ class AlienInvasion:
         self.explosion_sound = pygame.mixer.Sound(str(explosion_sound_path))
         self.explosion_sound.set_volume(0.3)
 
-        # Milestone 1: Disable tutorial scoring and enemy features.
-        # These will be restored in later milestones.
-        # self.stats = GameStats(self)
-        # self.sb = Scoreboard(self)
+        
+        self.stats = GameStats(self)
+        self.sb = Scoreboard(self)
 
         self.ship = Ship(self)
         self.bullets = pygame.sprite.Group()
@@ -63,10 +62,10 @@ class AlienInvasion:
         # Store active explosion animations.
         self.explosions = pygame.sprite.Group()
 
-        # Milestone 1 runs immediately without a Play button.
-        self.game_active = True
+        # Start the game in an inactive state.
+        self.game_active = False
 
-        # self.play_button = Button(self, "Play")
+        self.play_button = Button(self, "Play")
 
     def run_game(self):
         """Run the main game loop with player and alien movement."""
@@ -156,10 +155,9 @@ class AlienInvasion:
                 self._check_keydown_events(event)
             elif event.type == pygame.KEYUP:
                 self._check_keyup_events(event)
-            # Milestone 1: Play button disabled.
-            # elif event.type == pygame.MOUSEBUTTONDOWN:
-            #     mouse_pos = pygame.mouse.get_pos()
-            #     self._check_play_button(mouse_pos)
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                mouse_pos = pygame.mouse.get_pos()
+                self._check_play_button(mouse_pos)
 
     def _check_play_button(self, mouse_pos):
         """Start a new game when the player clicks Play."""
@@ -189,7 +187,7 @@ class AlienInvasion:
             self.ship.moving_left = True
         elif event.key == pygame.K_q:
             sys.exit()
-        elif event.key == pygame.K_SPACE:
+        elif event.key == pygame.K_SPACE and self.game_active:
             self._fire_bullet()
 
     def _check_keyup_events(self, event):
@@ -255,8 +253,10 @@ class AlienInvasion:
         # Draw the custom alien fleet.
         self.aliens.draw(self.screen)
         self.explosions.draw(self.screen)
-        # if not self.game_active:
-        #     self.play_button.draw_button()
+        self.sb.show_score()
+
+        if not self.game_active:
+            self.play_button.draw_button()
        
         pygame.display.flip()
 
