@@ -3,10 +3,10 @@
 Program Name: Neon Space Shooter - Track 2
 Author: Colin Lee
 Purpose: Run the game, manage player controls, custom alien
-fleets, scoring, game states, and audiovisual explosion effects.
+fleets, scoring, game states, music, and audiovisual effects.
 Starter Code Links: https://github.com/RedBeard41/alien_invasion_starter
 Project Repository: https://github.com/clee0106/alien_Invasion_starter/tree/track_2_assets
-Date Updated: December 12, 2026
+Date Updated: December 13, 2026
 """
 
 import sys
@@ -37,7 +37,10 @@ class AlienInvasion:
         )
         pygame.display.set_caption("Neon Space Shooter - Track 2")
 
-        background_path = Path(__file__).resolve().parent / "Assets" / "images" / "Starbasesnow.png"
+        assets_path = Path(__file__).resolve().parent / "Assets"
+        sound_path = assets_path / "sound"
+
+        background_path = assets_path / "images" / "Starbasesnow.png"
         self.background = pygame.image.load(str(background_path)).convert()
         self.background = pygame.transform.scale(
             self.background,
@@ -45,14 +48,28 @@ class AlienInvasion:
         )
 
         # Load custom laser sound.
-        laser_sound_path = Path(__file__).resolve().parent / "Assets" / "sound" / "laser.mp3"
-        self.laser_sound = pygame.mixer.Sound(str(laser_sound_path))
+        self.laser_sound = pygame.mixer.Sound(
+            str(sound_path / "laser.mp3")
+        )
         self.laser_sound.set_volume(0.3)
 
         # Load custom explosion sound.
-        explosion_sound_path = Path(__file__).resolve().parent / "Assets" / "sound" / "explosion.mp3"
-        self.explosion_sound = pygame.mixer.Sound(str(explosion_sound_path))
+        self.explosion_sound = pygame.mixer.Sound(
+            str(sound_path / "explosion.mp3")
+        )
         self.explosion_sound.set_volume(0.3)
+
+        # Load the Play button sound.
+        self.click_sound = pygame.mixer.Sound(
+            str(sound_path / "click.mp3")
+        )
+        self.click_sound.set_volume(0.5)
+
+        # Store paths for gameplay and game-over music.
+        self.background_music = sound_path / "background.mp3"
+        self.gameover_music = sound_path / "gameover.mp3"
+
+        pygame.mixer.music.set_volume(0.25)
 
         # Initialize game statistics and HUD.
         self.stats = GameStats(self)
@@ -71,6 +88,12 @@ class AlienInvasion:
         # Wait for the player to click Play.
         self.game_active = False
         self.play_button = Button(self, "Play")
+
+    def _play_music(self, music_path):
+        """Stop the current music and continuously loop a new track."""
+        pygame.mixer.music.stop()
+        pygame.mixer.music.load(str(music_path))
+        pygame.mixer.music.play(-1)
 
     def run_game(self):
         """Run the main game loop."""
@@ -156,6 +179,9 @@ class AlienInvasion:
             self.ship.moving_left = False
             pygame.mouse.set_visible(True)
 
+            # Switch to game-over music until Play is clicked.
+            self._play_music(self.gameover_music)
+
     def _check_aliens_bottom(self):
         """Check whether any aliens reach the bottom of the screen."""
         for alien in self.aliens.sprites():
@@ -203,6 +229,10 @@ class AlienInvasion:
 
             pygame.mouse.set_visible(False)
 
+            # Play the button sound and start gameplay music.
+            self.click_sound.play()
+            self._play_music(self.background_music)
+
     def _check_keydown_events(self, event):
         """Respond to player keypresses."""
         if event.key == pygame.K_q:
@@ -217,7 +247,7 @@ class AlienInvasion:
                 self._fire_bullet()
 
     def _check_keyup_events(self, event):
-        """Respond to player key releases."""
+        """Respond to key releases."""
         if event.key == pygame.K_RIGHT:
             self.ship.moving_right = False
         elif event.key == pygame.K_LEFT:
