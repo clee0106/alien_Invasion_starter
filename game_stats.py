@@ -2,8 +2,8 @@
 Program Name: Neon Space Shooter - Track 2
 Author: Colin Lee
 Purpose: Manage player lives, score, high score, and level progression.
-Starter Code Links: https://github.com/clee0106/alien_Invasion_starter/pull/4
-Date Updated: November 29, 2026
+Starter Code Links: https://github.com/RedBeard41/alien_invasion_starter
+Date Updated: December 13th, 2026
 """
 
 class GameStats:

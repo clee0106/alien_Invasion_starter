@@ -3,8 +3,8 @@ Program Name: Neon Space Shooter - Track 2
 Author: Colin Lee
 Purpose: Display the custom neon HUD, including score,
 high score, level, and remaining lives.
-Starter Code Links: https://github.com/clee0106/alien_Invasion_starter/pull/4
-Date Updated: December 12, 2026
+Starter Code Links: https://github.com/RedBeard41/alien_invasion_starter
+Date Updated: December 13, 2026
 """
 
 import pygame

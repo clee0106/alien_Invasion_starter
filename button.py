@@ -2,8 +2,8 @@
 Program Name: Neon Space Shooter - Track 2
 Author: Colin Lee
 Purpose: Create and display a custom neon-themed Play button.
-Starter Code Links: Alien Invasion in-class tutorials
-Date Updated: December 12, 2026
+Starter Code Links: https://github.com/RedBeard41/alien_invasion_starter
+Date Updated: December 13, 2026
 """
 
 import pygame
