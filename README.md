@@ -45,3 +45,7 @@ The custom alien fleet, explosion animations, and sound effects continue the fut
 
 ## Milestone 2 Demo
 Milestone_2_Demo: https://youtu.be/B6qr65p0COM
+
+## Final Project Demo
+
+[Final_Project_Demo](https://youtu.be/8AIOsGP80wo)
