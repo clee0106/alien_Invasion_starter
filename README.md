@@ -49,3 +49,8 @@ Milestone_2_Demo: https://youtu.be/B6qr65p0COM
 ## Final Project Demo
 
 [Final_Project_Demo](https://youtu.be/8AIOsGP80wo)
+
+## Final Presentation
+
+- [Recorded Presentation (YouTube)](https://youtu.be/BuVCphngvYs)
+- [PowerPoint Slide Deck](Final_Presentation.pptx)
